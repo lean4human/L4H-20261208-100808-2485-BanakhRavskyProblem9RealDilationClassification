@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A set $D$ is decomposable if $D\\ne\\varnothing$ and $D\\subseteq D+D=\\{x+y:x,y\\in D\\}$. The two summands may coincide.",
+      "id": "decomposable",
+      "lean_fragment": "D.Nonempty ∧ ∀ x ∈ D, ∃ y ∈ D, ∃ w ∈ D, x = y + w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $z(D)$ is the minimum of $|T|$ over all $\\varnothing\\ne T\\subseteq D$ with $\\sum_{x\\in T}x=0$, with $z(D)=|D|+1$ if there is no such $T$.",
+      "id": "zero-sum-minimum",
+      "lean_fragment": "noncomputable def BanakhRavskyProblem9.z (D : Finset ℝ) : ℕ := by\n  classical\n  let sizes := (D.powerset.filter (fun T => T.Nonempty ∧ (∑ x ∈ T, x) = 0)).image Finset.card\n  exact (insert (D.card + 1) sizes).min' (Finset.insert_nonempty _ _)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $D_n$ is the set from Example 3, with integer elements viewed in $\\mathbb{R}$.\n\n$$\nD_n=\\{2^k:0\\le k<n\\}\\cup\\{2^k-2^n+1:0\\le k<n\\}.\n$$",
+      "id": "example-three-family",
+      "lean_fragment": "def BanakhRavskyProblem9.exampleSet (n : ℕ) : Finset ℝ :=\n  let powers := (Finset.range n).image (fun k => (2 : ℤ) ^ k)\n  let translates := (Finset.range n).image (fun k => (2 : ℤ) ^ k - (2 : ℤ) ^ n + 1)\n  (powers ∪ translates).map ⟨Int.cast, Int.cast_injective⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D\\subseteq\\mathbb{R}$ be a finite decomposable set and let $n\\in\\mathbb{N}$ satisfy $z(D)=\\frac{|D|}{2}=n\\ge 2$. Does there always exist $r\\in\\mathbb{R}$ such that\n\n$$\nD=D_n\\cdot r=\\{xr:x\\in D_n\\}.\n$$",
+      "id": "real-dilation-classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (D : Finset ℝ) (n : ℕ),\n    BanakhRavskyProblem9.decomposable D →\n    2 ≤ n →\n    BanakhRavskyProblem9.z D = n →\n    (n : ℝ) = (D.card : ℝ) / 2 →\n    ∃ r : ℝ, D = BanakhRavskyProblem9.dilate (BanakhRavskyProblem9.exampleSet n) r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-af2c52baa9e96f7402f8bb55c7663102073398fe",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full equality classification for decomposable finite real sets. The cited TrureTuring declaration refutes that classification using an eight-element real set with least zero-sum size four.",
+      "credit": "Taras Banakh and Alex Ravsky posed Problem 9 and proved the cases n=2 and n=3 in Proposition 8. Their Lemma 15 credits Ingdas for the four-element case. TrureTuring supplies the subsequent Lean disproof.",
+      "motivation": "Example 3 attains z(D)=|D|/2. Banakh and Ravsky ask whether equality at n≥2 forces their comparison family up to real scaling.",
+      "statement": "Let $D\\subseteq\\mathbb{R}$ be a finite decomposable set and let $n\\in\\mathbb{N}$ satisfy $z(D)=\\frac{|D|}{2}=n\\ge 2$. Does there always exist $r\\in\\mathbb{R}$ such that\n\n$$\nD=D_n\\cdot r=\\{xr:x\\in D_n\\}.\n$$\n\nHere $D_n$ is the set from Example 3, with integer elements viewed in $\\mathbb{R}$.\n\n$$\nD_n=\\{2^k:0\\le k<n\\}\\cup\\{2^k-2^n+1:0\\le k<n\\}.\n$$",
+      "title": "Banakh–Ravsky Problem 9 on real dilations of decomposable sets at the half-cardinality threshold"
+    },
+    "zh": {
+      "contribution": "目标覆盖所有有限可分解实数集的这一等号分类。所引 TrureTuring 声明给出一个含八个元素的实数反例，其最小非空零和子集大小为四。",
+      "credit": "问题 9 由 Taras Banakh 和 Alex Ravsky 提出。二人在命题 8 中证明 n=2 和 n=3 的分类，并在引理 15 中把四元素情形归功于 Ingdas。后续 Lean 否证来自 TrureTuring。",
+      "motivation": "例 3 达到 z(D)=|D|/2。Banakh 和 Ravsky 问，在 n≥2 时达到该等式的可分解集是否都是例 3 中集合的实数缩放。",
+      "statement": "设 $D\\subseteq\\mathbb{R}$ 是有限可分解集，且 $n\\in\\mathbb{N}$ 满足 $z(D)=\\frac{|D|}{2}=n\\ge 2$。是否总存在 $r\\in\\mathbb{R}$ 使得\n\n$$\nD=D_n\\cdot r=\\{xr:x\\in D_n\\}.\n$$\n\n这里 $D_n$ 是例 3 的集合，其中的整数视为 $\\mathbb{R}$ 中的元素。\n\n$$\nD_n=\\{2^k:0\\le k<n\\}\\cup\\{2^k-2^n+1:0\\le k<n\\}.\n$$",
+      "title": "Banakh–Ravsky 问题 9 中最小零和子集大小为基数一半时的实数缩放分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100808-2485-BanakhRavskyProblem9RealDilationClassification",
+  "review_scope": {
+    "boundary_cases": "Decomposability excludes the empty set and permits repeated summands. Zero-sum subsets are nonempty. The case n=1 lies below the stated threshold. The dilation allows positive and negative scales and r=0. The latter produces the singleton {0} for the nonempty comparison set.",
+    "correspondence": {
+      "conclusion": "There exists a real r such that D is exactly the finite image of the Example 3 set under x ↦ xr.",
+      "correspondence": "The paper, both published language versions and wishpool_target_prop agree on the set, the two equalities, the lower bound on n and the existential dilation. Inserting |D|+1 before taking the minimum implements the fallback because every subset size is at most |D|.",
+      "definitions": "The opening paragraph defines a decomposable set as nonempty and contained in its self-sumset. The paragraph before Problem 4 defines z(D) as the least size of a nonempty zero-sum subset, with fallback |D|+1. Example 3 uses the powers of two for 0≤k<n together with their translates by 1−2ⁿ.",
+      "hypotheses": "The question ranges over finite decomposable sets of real numbers and n≥2 with z(D)=|D|/2=n. The frozen Lean target takes D : Finset ℝ and n : ℕ and compares the cast cardinality and n using exact real division.",
+      "reviewer": "site-review-2eJRreQyU1_QHz1EJZtzofe2XMlgROUg2F1j_PMoDAE",
+      "scope": "Problem 9 is the equality classification for all eligible n. Problems 1 and 4 ask for existence of a zero-sum subset in abelian groups, Problem 5 asks a general real upper bound, and Problem 6 asks the 15-element integer upper bound. Proposition 8 treats n=2 and n=3.",
+      "source_statement": "Taras Banakh and Alex Ravsky, Zero-sum subsets of decomposable sets in Abelian groups, arXiv:1903.03577v3, §1, Problem 9, p. 2. The same question already appears in v2. Example 3, pp. 1–2, gives the comparison set, and Proposition 8 proves the cases n=2 and n=3."
+    },
+    "dependencies": "The source clauses use the §1 definitions and Example 3. The target uses Mathlib finite sets, powersets, finite sums and real arithmetic. Proposition 8 and the subsequent TrureTuring disproof supply historical context.",
+    "domains": "D is a finite set of real numbers, n is a natural number and r ranges over the real numbers. The comparison set is first constructed in ℤ and mapped injectively into ℝ.",
+    "nonvacuity": "Example 3 gives decomposable D_n with |D_n|=2n and z(D_n)=n for n≥2. Independently, {-8,-6,-4,1,2,9,11,13} satisfies the hypotheses at n=4.",
+    "preparer": "site-publication-af2c52baa9e96f7402f8bb55c7663102073398fe",
+    "reviewer": "site-review-2eJRreQyU1_QHz1EJZtzofe2XMlgROUg2F1j_PMoDAE",
+    "source_sha256": "dffe5e19c72cfd9129ea128be894b0f1a51d290845c1a19be317965e9ee1cabd",
+    "target_digest": "7030c139013508d7e949654f1d84641f3d2f729801f7930e2115d7a76601804f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Taras Banakh",
+      "Alex Ravsky"
+    ],
+    "locator": "§1, Problem 9, p. 2. Example 3, pp. 1–2, defines D_n.",
+    "path": "README.md",
+    "prior_credit": "Banakh and Ravsky give the comparison family in Example 3 and prove the classification for n = 2 and n = 3 in Proposition 8. The proof in §3 uses Lemmas 15 and 18 and credits Ingdas for the size-four case. The pinned TrureTuring result refutes the unrestricted classification with a real example at n = 4.",
+    "revision": "af2c52baa9e96f7402f8bb55c7663102073398fe",
+    "sha256": "dffe5e19c72cfd9129ea128be894b0f1a51d290845c1a19be317965e9ee1cabd"
+  },
+  "source_digest": "dffe5e19c72cfd9129ea128be894b0f1a51d290845c1a19be317965e9ee1cabd",
+  "sources": {
+    "README.md": {
+      "sha256": "dffe5e19c72cfd9129ea128be894b0f1a51d290845c1a19be317965e9ee1cabd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Finset.Max\nimport Mathlib.Data.Finset.Powerset\n\nopen scoped BigOperators\n\n/-- A nonempty finite set in which every element is the sum of two elements of the set. -/\ndef BanakhRavskyProblem9.decomposable (D : Finset ℝ) : Prop :=\n  D.Nonempty ∧ ∀ x ∈ D, ∃ y ∈ D, ∃ w ∈ D, x = y + w\n\n/-- The least cardinality of a nonempty zero-sum subset, or `D.card + 1` if none exists. -/\nnoncomputable def BanakhRavskyProblem9.z (D : Finset ℝ) : ℕ := by\n  classical\n  let sizes := (D.powerset.filter (fun T => T.Nonempty ∧ (∑ x ∈ T, x) = 0)).image Finset.card\n  exact (insert (D.card + 1) sizes).min' (Finset.insert_nonempty _ _)\n\n/-- The set in Example 3, embedded from the integers into the reals. -/\ndef BanakhRavskyProblem9.exampleSet (n : ℕ) : Finset ℝ :=\n  let powers := (Finset.range n).image (fun k => (2 : ℤ) ^ k)\n  let translates := (Finset.range n).image (fun k => (2 : ℤ) ^ k - (2 : ℤ) ^ n + 1)\n  (powers ∪ translates).map ⟨Int.cast, Int.cast_injective⟩\n\n/-- The real dilation `D · r`, including zero and negative values of `r`. -/\nnoncomputable def BanakhRavskyProblem9.dilate (D : Finset ℝ) (r : ℝ) : Finset ℝ := by\n  classical\n  exact D.image (fun x => x * r)\n\n/-- Banakh and Ravsky, arXiv:1903.03577v3, §1, Problem 9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (D : Finset ℝ) (n : ℕ),\n    BanakhRavskyProblem9.decomposable D →\n    2 ≤ n →\n    BanakhRavskyProblem9.z D = n →\n    (n : ℝ) = (D.card : ℝ) / 2 →\n    ∃ r : ℝ, D = BanakhRavskyProblem9.dilate (BanakhRavskyProblem9.exampleSet n) r\n",
+    "state": "preparing",
+    "target_digest": "7030c139013508d7e949654f1d84641f3d2f729801f7930e2115d7a76601804f"
+  },
+  "target_id": "proposition"
+}

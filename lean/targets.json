@@ -24,6 +24,30 @@
           "value": "例 3 满足 $z(D_n)=|D_n|/2$。问题 9 问，若实数可分解集也满足这个等式且其最小非空零和子集大小至少为二，是否都能由该族集合缩放得到。"
         }
       },
+      "review": {
+        "boundary_cases": "Decomposability excludes the empty set and permits repeated summands. Zero-sum subsets are nonempty. The case n=1 lies below the stated threshold. The dilation allows positive and negative scales and r=0. The latter produces the singleton {0} for the nonempty comparison set.",
+        "correspondence": {
+          "conclusion": "There exists a real r such that D is exactly the finite image of the Example 3 set under x ↦ xr.",
+          "correspondence": "The paper, both published language versions and wishpool_target_prop agree on the set, the two equalities, the lower bound on n and the existential dilation. Inserting |D|+1 before taking the minimum implements the fallback because every subset size is at most |D|.",
+          "definitions": "The opening paragraph defines a decomposable set as nonempty and contained in its self-sumset. The paragraph before Problem 4 defines z(D) as the least size of a nonempty zero-sum subset, with fallback |D|+1. Example 3 uses the powers of two for 0≤k<n together with their translates by 1−2ⁿ.",
+          "hypotheses": "The question ranges over finite decomposable sets of real numbers and n≥2 with z(D)=|D|/2=n. The frozen Lean target takes D : Finset ℝ and n : ℕ and compares the cast cardinality and n using exact real division.",
+          "reviewer": "site-review-2eJRreQyU1_QHz1EJZtzofe2XMlgROUg2F1j_PMoDAE",
+          "scope": "Problem 9 is the equality classification for all eligible n. Problems 1 and 4 ask for existence of a zero-sum subset in abelian groups, Problem 5 asks a general real upper bound, and Problem 6 asks the 15-element integer upper bound. Proposition 8 treats n=2 and n=3.",
+          "source_statement": "Taras Banakh and Alex Ravsky, Zero-sum subsets of decomposable sets in Abelian groups, arXiv:1903.03577v3, §1, Problem 9, p. 2. The same question already appears in v2. Example 3, pp. 1–2, gives the comparison set, and Proposition 8 proves the cases n=2 and n=3."
+        },
+        "dependencies": "The source clauses use the §1 definitions and Example 3. The target uses Mathlib finite sets, powersets, finite sums and real arithmetic. Proposition 8 and the subsequent TrureTuring disproof supply historical context.",
+        "domains": "D is a finite set of real numbers, n is a natural number and r ranges over the real numbers. The comparison set is first constructed in ℤ and mapped injectively into ℝ.",
+        "evidence": {
+          "audit_sha256": "0be98dc003f250b7b8b16fa04c9321227e85e403991deaea237fab418b6c1422",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c96b1f0993ab0b879e80eb273a899bc8805f4cd73db9efc20657c562dad2e7b"
+        },
+        "nonvacuity": "Example 3 gives decomposable D_n with |D_n|=2n and z(D_n)=n for n≥2. Independently, {-8,-6,-4,1,2,9,11,13} satisfies the hypotheses at n=4.",
+        "preparer": "site-publication-af2c52baa9e96f7402f8bb55c7663102073398fe",
+        "reviewer": "site-review-2eJRreQyU1_QHz1EJZtzofe2XMlgROUg2F1j_PMoDAE",
+        "source_sha256": "dffe5e19c72cfd9129ea128be894b0f1a51d290845c1a19be317965e9ee1cabd",
+        "target_digest": "7030c139013508d7e949654f1d84641f3d2f729801f7930e2115d7a76601804f"
+      },
       "source": {
         "authors": [
           "Taras Banakh",
@@ -35,7 +59,7 @@
         "revision": "af2c52baa9e96f7402f8bb55c7663102073398fe",
         "sha256": "dffe5e19c72cfd9129ea128be894b0f1a51d290845c1a19be317965e9ee1cabd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7030c139013508d7e949654f1d84641f3d2f729801f7930e2115d7a76601804f"
     }
   }

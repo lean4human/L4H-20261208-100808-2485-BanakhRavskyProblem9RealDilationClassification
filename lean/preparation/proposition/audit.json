@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two witnesses may coincide. The empty finset fails D.Nonempty.",
+      "clause": "decomposable",
+      "conclusion": "The predicate supplies precisely the decomposability premise of the classification.",
+      "definitions": "The equivalence x ∈ D+D iff x is the sum of two members gives exactly the finite-set predicate.",
+      "dependencies": "Uses Finset membership and real addition.",
+      "hypotheses": "D.Nonempty expresses the explicit nonemptiness condition in §1.",
+      "nonvacuity": "The positive powers greater than one in Example 3 use two equal summands, including 2=1+1 for D₂.",
+      "quantifiers": "Every x in D has two witnesses y and w in D.",
+      "scope_and_credit": "This is the definition in the opening paragraph of §1 of the Banakh and Ravsky preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset is filtered out. A singleton containing zero gives size one. If there is no nonempty zero-sum subset the result is |D|+1.",
+      "clause": "zero-sum-minimum",
+      "conclusion": "For an eligible subset, its size is at most |D|. The added value is the minimum exactly when eligible subsets are absent.",
+      "definitions": "Finset.card gives the possible sizes and min′ takes the least of these together with |D|+1.",
+      "dependencies": "Uses Mathlib powerset, filter, image, card, finite sum and min′.",
+      "hypotheses": "This definition is total for every finite real set and is used at z(D)=n in Problem 9.",
+      "nonvacuity": "D₂ contains a nonempty zero-sum subset of size two. The set contains no zero, so the minimum is two.",
+      "quantifiers": "D.powerset enumerates all subsets. The filter selects each nonempty subset whose distinct elements sum to zero.",
+      "scope_and_credit": "Matches the paragraph defining z(D) before Problem 4 of Banakh and Ravsky.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 this gives {−2,−1,1,2}. The n=0 and n=1 values lie below the threshold of Problem 9.",
+      "clause": "example-three-family",
+      "conclusion": "The union forms exactly the set D_n defined in Example 3.",
+      "definitions": "Finset.range n and image give the powers and the translates. Integer arithmetic preserves negative translates and the injective cast forms the real set.",
+      "dependencies": "Uses natural exponentiation on integers, Finset union and Mathlib injectivity of Int.cast into ℝ.",
+      "hypotheses": "The construction is defined for all n. Problem 9 applies it at n≥2.",
+      "nonvacuity": "For n≥2 the two parts each contain n distinct elements and have opposite signs.",
+      "quantifiers": "Each of the two parts runs over all natural k with 0≤k<n.",
+      "scope_and_credit": "Comparison family of Taras Banakh and Alex Ravsky, Example 3, pp. 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All signs of r are allowed. The original bound n≥2 is retained, including the cases n=2 and n=3.",
+      "clause": "real-dilation-classification",
+      "conclusion": "Equality of the two finsets expresses equality of real sets. The question registers this proposition so it can be answered in either direction.",
+      "definitions": "The real dilation is D_n.image (fun x => x*r), the set of all xr for x in D_n.",
+      "dependencies": "Uses the three audited definitions and the exact finite image for dilation. The cast comparison is in ℝ.",
+      "hypotheses": "Decomposability, 2≤n, z(D)=n and the cast real equality n=|D|/2 are exactly the source assumptions. Real division preserves the half-cardinality equality for odd as well as even cardinalities.",
+      "nonvacuity": "For D=D₂ the hypotheses hold and r=1 gives the dilation. The eight-element example also meets the hypotheses, at n=4.",
+      "quantifiers": "For every D : Finset ℝ and n : ℕ satisfying the hypotheses, the conclusion asks for one r : ℝ.",
+      "scope_and_credit": "Banakh and Ravsky pose Problem 9 in §1, p. 2. They prove n=2 and n=3 in Proposition 8, crediting Ingdas for the four-element case in Lemma 15. The fixed TrureTuring declaration supplies the later full disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c96b1f0993ab0b879e80eb273a899bc8805f4cd73db9efc20657c562dad2e7b",
+  "repository": "lean4human/L4H-20261208-100808-2485-BanakhRavskyProblem9RealDilationClassification",
+  "reviewer_operation": "site-review-2eJRreQyU1_QHz1EJZtzofe2XMlgROUg2F1j_PMoDAE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 9 is one universally quantified question with one existential conclusion. The frozen statement preserves the real domain, the exact definition of decomposability, the full definition of z including its fallback, the three threshold conditions, the complete Example 3 set and all real dilation factors. The four clause anchors cover those components in the manuscript and in Lean. The public release records the two original authors and the exact arXiv v3 locator. The adjoining Proposition 8 and the later disproof are credited in their own scopes.",
+  "source_digest": "dffe5e19c72cfd9129ea128be894b0f1a51d290845c1a19be317965e9ee1cabd",
+  "target_id": "proposition"
+}
