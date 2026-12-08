@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100808-2485-BanakhRavskyProblem9RealDilationClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $D\\subseteq\\mathbb{R}$ be a finite decomposable set and let $n\\in\\mathbb{N}$ satisfy $z(D)=\\frac{|D|}{2}=n\\ge 2$. Does there always exist $r\\in\\mathbb{R}$ such that\n\n$$\nD=D_n\\cdot r=\\{xr:x\\in D_n\\}.\n$$\n\nHere $D_n$ is the set from Example 3, with integer elements viewed in $\\mathbb{R}$.\n\n$$\nD_n=\\{2^k:0\\le k<n\\}\\cup\\{2^k-2^n+1:0\\le k<n\\}.\n$$",
+          "title": "Banakh–Ravsky Problem 9 on real dilations of decomposable sets at the half-cardinality threshold",
+          "value": "Example 3 has $z(D_n)=|D_n|/2$. Problem 9 asks whether every real decomposable set with the same equality and least zero-sum size at least two comes from that family by scaling."
+        },
+        "zh": {
+          "statement": "设 $D\\subseteq\\mathbb{R}$ 是有限可分解集，且 $n\\in\\mathbb{N}$ 满足 $z(D)=\\frac{|D|}{2}=n\\ge 2$。是否总存在 $r\\in\\mathbb{R}$ 使得\n\n$$\nD=D_n\\cdot r=\\{xr:x\\in D_n\\}.\n$$\n\n这里 $D_n$ 是例 3 的集合，其中的整数视为 $\\mathbb{R}$ 中的元素。\n\n$$\nD_n=\\{2^k:0\\le k<n\\}\\cup\\{2^k-2^n+1:0\\le k<n\\}.\n$$",
+          "title": "Banakh–Ravsky 问题 9 中最小零和子集大小为基数一半时的实数缩放分类",
+          "value": "例 3 满足 $z(D_n)=|D_n|/2$。问题 9 问，若实数可分解集也满足这个等式且其最小非空零和子集大小至少为二，是否都能由该族集合缩放得到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Taras Banakh",
+          "Alex Ravsky"
+        ],
+        "locator": "§1, Problem 9, p. 2. Example 3, pp. 1–2, defines D_n.",
+        "path": "README.md",
+        "prior_credit": "Banakh and Ravsky give the comparison family in Example 3 and prove the classification for n = 2 and n = 3 in Proposition 8. The proof in §3 uses Lemmas 15 and 18 and credits Ingdas for the size-four case. The pinned TrureTuring result refutes the unrestricted classification with a real example at n = 4.",
+        "revision": "af2c52baa9e96f7402f8bb55c7663102073398fe",
+        "sha256": "dffe5e19c72cfd9129ea128be894b0f1a51d290845c1a19be317965e9ee1cabd"
+      },
+      "state": "preparing",
+      "target_digest": "7030c139013508d7e949654f1d84641f3d2f729801f7930e2115d7a76601804f"
+    }
+  }
 }
